@@ -154,7 +154,7 @@ def bisect_invariant_divergence(steps: list[dict[str, Any] | bool]) -> BisectRep
 
 
 # ---------------------------------------------------------------------------
-# 3. GREEN #119 Contour: Hidden Cyclomatic / Dataflow Contour Complexity Radar
+# 3. Contour: Hidden Cyclomatic / Dataflow Contour Complexity Radar
 # ---------------------------------------------------------------------------
 
 _BRANCH_NODES = (

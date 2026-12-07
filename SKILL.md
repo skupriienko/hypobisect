@@ -18,8 +18,8 @@ quantum-hypothesis-state-bisector-mcp
 
 ## Consolidated Capabilities
 
-1. **Quantum Debugger (`#185`)**: Maintains parallel competing bug hypotheses in superposition, updates posteriors with observed evidence likelihoods, and bisects state traces in `O(log N)` steps.
-2. **Contour Radar (`GREEN #119`)**: Measures cyclomatic branching, nesting depth, and dataflow mutation surface across Python ASTs.
+1. **Quantum Debugger**: Maintains parallel competing bug hypotheses in superposition, updates posteriors with observed evidence likelihoods, and bisects state traces in `O(log N)` steps.
+2. **Contour Radar**: Measures cyclomatic branching, nesting depth, and dataflow mutation surface across Python ASTs.
 
 ## MCP Tools (`2026-07-28`)
 
