@@ -1,62 +1,65 @@
-# Quantum Hypothesis State Bisector
+# hypobisect
 
-Bayesian hypothesis state-superposition evaluator, logarithmic invariant divergence bisector, and AST contour complexity radar.
+[![CI](https://github.com/skupriienko/hypobisect/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/hypobisect/actions/workflows/ci.yml) ![Version v0.1.1](https://img.shields.io/badge/version-v0.1.1-blue.svg) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg) ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
 
-[![CI](https://github.com/skupriienko/quantum-hypothesis-state-bisector/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/quantum-hypothesis-state-bisector/actions/workflows/ci.yml) [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/) [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg)](pyproject.toml) [![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg)](https://modelcontextprotocol.io/) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
-
-## Why It Exists & First-Principles Architecture
-
-Prematurely locking onto the first plausible bug hypothesis wastes hours of debugging, while linear log inspection scales poorly. `quantum-hypothesis-state-bisector` maintains competing hypotheses in a Bayesian superposition until evidence collapses them, bisects execution traces logarithmically to the exact invariant divergence point, and scans Python ASTs for hidden complexity contours.
-
-| Module | Responsibility |
-| :--- | :--- |
-| `engine.py` | Bayesian hypothesis superposition evaluator, binary invariant trace bisector, and AST contour radar |
-| `models.py` | Typed models (`HypothesisState`, `SuperpositionReport`, `BisectReport`, `ContourReport`, `ContourHotspot`) |
-| `cli.py` | CLI with `superpose`, `bisect`, and `contour` subcommands |
-| `mcp_server.py` | Stdio JSON-RPC 2.0 MCP server (`2026-07-28`) |
-| `license_guard.py` | Apache-2.0 open-source license status guard |
+Stop wasting hours chasing the first plausible bug guess or reading huge logs linearly: Bayesian hypothesis superposition evaluator, O(log N) invariant divergence bisector, and AST contour complexity radar.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/quantum-hypothesis-state-bisector.git"
+pip install -e .
 ```
 
-## CLI Quickstart
+## Quickstart
+
+Run the verified quickstart script:
 
 ```bash
-python -m quantum_hypothesis_state_bisector.cli superpose hypotheses.json --collapse-threshold 0.75
-python -m quantum_hypothesis_state_bisector.cli bisect trace.json
-python -m quantum_hypothesis_state_bisector.cli contour src/ --max-contour 15.0
+python examples/quickstart.py
+hypobisect --help
 ```
-
-## Python API Quickstart
 
 ```python
-from quantum_hypothesis_state_bisector import (
-    bisect_invariant_divergence,
+"""Quickstart example for hypobisect."""
+from hypobisect import (
     analyze_contour_source,
+    bisect_invariant_divergence,
+    evaluate_hypothesis_superposition,
 )
 
-idx = bisect_invariant_divergence([True, True, True, False, False])
-report = analyze_contour_source("def f(x):\n    return x + 1 if x > 0 else 0\n")
+sup = evaluate_hypothesis_superposition([
+    {"name": "stale_cache", "prior": 0.6, "likelihood": 0.9},
+    {"name": "bad_dns", "prior": 0.4, "likelihood": 0.2},
+])
+assert sup.top_hypothesis == "stale_cache"
+
+bis = bisect_invariant_divergence([True, True, True, False, False, False])
+assert bis.diverged is True and bis.divergence_index == 3
+
+con = analyze_contour_source("def add(a: int, b: int) -> int:\n    return a + b\n")
+assert con.passed is True
+print("hypobisect quickstart OK:", sup.top_hypothesis, bis.divergence_index)
 ```
 
-## MCP Server Configuration
+## Technical Architecture & Specialist Reference
 
-`quantum-hypothesis-state-bisector` ships a zero-dependency stdio JSON-RPC 2.0 MCP server (`2026-07-28`) exposing: `evaluate_hypothesis_superposition`, `bisect_invariant_divergence`, `scan_contour_complexity`, `check_license_status`.
+See [docs/spec.md](docs/spec.md) for the full specification.
 
-```json
-{
-  "mcpServers": {
-    "quantum-hypothesis-state-bisector": {
-      "command": "quantum-hypothesis-state-bisector-mcp",
-      "args": []
-    }
-  }
-}
-```
+| Component | Responsibility |
+| :--- | :--- |
+| `engine.py` | Bayesian hypothesis superposition (`evaluate_hypothesis_superposition`), binary invariant trace bisector (`bisect_invariant_divergence`), and Python AST contour radar (`analyze_contour_source`, `scan_contour_complexity`). |
+| `models.py` | Typed dataclasses (`HypothesisState`, `SuperpositionReport`, `BisectReport`, `ContourReport`, `ContourHotspot`). |
+| `cli.py` & `mcp_server.py` | CLI (`superpose`, `bisect`, `contour`) and MCP server. |
 
-## License
+- **CLI subcommands:** `superpose`, `bisect`, `contour`
+- **MCP server:** `hypobisect-mcp` (stdio JSON-RPC 2.0)
 
-Licensed under **Apache-2.0**. See [LICENSE](LICENSE) for full terms.
+## When NOT to Use
+
+- You need a live debugger, profiler, or `git bisect` runner executing external build commands.
+- You are analyzing non-Python ASTs for contour complexity.
+- You need MCMC or continuous-distribution Bayesian inference.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

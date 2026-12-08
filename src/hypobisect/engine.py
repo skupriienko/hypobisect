@@ -1,4 +1,4 @@
-"""Core engines for quantum-hypothesis-state-bisector."""
+"""Core engines for hypobisect."""
 
 from __future__ import annotations
 

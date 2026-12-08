@@ -1,4 +1,4 @@
-"""CLI entrypoint for quantum-hypothesis-state-bisector."""
+"""CLI entrypoint for hypobisect."""
 
 from __future__ import annotations
 
@@ -14,9 +14,9 @@ from .engine import (
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Build argument parser for quantum-hypothesis-state-bisector CLI."""
+    """Build argument parser for hypobisect CLI."""
     parser = argparse.ArgumentParser(
-        prog="quantum-hypothesis-state-bisector",
+        prog="hypobisect",
         description=(
             "Bayesian hypothesis state-superposition evaluator, logarithmic invariant "
             "divergence bisector, and hidden cyclomatic/dataflow contour radar."

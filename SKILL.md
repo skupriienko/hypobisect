@@ -1,19 +1,19 @@
 ---
-name: quantum-hypothesis-state-bisector
+name: hypobisect
 description: OSS Apache-2.0 Quantum Hypothesis State-Superposition Evaluator, Logarithmic Invariant Divergence Bisector, and Hidden Cyclomatic/Dataflow Contour Complexity Radar.
 ---
 
-# quantum-hypothesis-state-bisector
+# hypobisect
 
 Zero-dependency Python CLI and MCP (`2026-07-28`) toolkit for counterfactual Bayesian hypothesis evaluation, `O(log N)` invariant divergence bisection, and AST dataflow contour complexity analysis.
 
 ## CLI Usage
 
 ```bash
-quantum-hypothesis-state-bisector superpose hypotheses.json
-quantum-hypothesis-state-bisector bisect trace.json
-quantum-hypothesis-state-bisector contour src/ --max-contour 15
-quantum-hypothesis-state-bisector-mcp
+hypobisect superpose hypotheses.json
+hypobisect bisect trace.json
+hypobisect contour src/ --max-contour 15
+hypobisect-mcp
 ```
 
 ## Consolidated Capabilities

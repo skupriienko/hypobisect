@@ -1,4 +1,4 @@
-"""quantum-hypothesis-state-bisector public API."""
+"""hypobisect public API."""
 
 from __future__ import annotations
 
@@ -30,3 +30,5 @@ __all__ = [
     "evaluate_hypothesis_superposition",
     "scan_contour_complexity",
 ]
+
+__version__ = "0.1.1"

@@ -5,8 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from quantum_hypothesis_state_bisector.cli import main as cli_main
-from quantum_hypothesis_state_bisector.mcp_server import (
+from hypobisect.cli import main as cli_main
+from hypobisect.mcp_server import (
     MAX_PAYLOAD_BYTES,
     MCP_PROTOCOL_VERSION,
     handle_raw_line,

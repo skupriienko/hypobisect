@@ -1,4 +1,4 @@
-"""Typed data models for quantum-hypothesis-state-bisector."""
+"""Typed data models for hypobisect."""
 
 from __future__ import annotations
 

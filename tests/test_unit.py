@@ -1,4 +1,4 @@
-"""Unit tests for quantum-hypothesis-state-bisector."""
+"""Unit tests for hypobisect."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from quantum_hypothesis_state_bisector import (
+from hypobisect import (
     analyze_contour_source,
     bisect_invariant_divergence,
     check_license_status,

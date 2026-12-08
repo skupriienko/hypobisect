@@ -1,11 +1,11 @@
-"""Property, mutation, and fuzz tests for quantum-hypothesis-state-bisector."""
+"""Property, mutation, and fuzz tests for hypobisect."""
 
 from __future__ import annotations
 
 import math
 import random
 
-from quantum_hypothesis_state_bisector import (
+from hypobisect import (
     analyze_contour_source,
     bisect_invariant_divergence,
     evaluate_hypothesis_superposition,

@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "quantum-hypothesis-state-bisector"
-version = "0.1.0"
-description = "OSS Apache-2.0 Quantum Hypothesis State-Superposition Evaluator, Logarithmic Invariant Divergence Bisector, and Hidden Cyclomatic/Dataflow Contour Complexity Radar."
+name = "hypobisect"
+version = "0.1.1"
+description = "Stop wasting hours chasing the first plausible bug guess or reading huge logs linearly: Bayesian hypothesis superposition evaluator, O(log N) invariant divergence bisector, and AST contour complexity radar."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
@@ -23,14 +23,14 @@ classifiers = [
 ]
 
 [project.scripts]
-quantum-hypothesis-state-bisector = "quantum_hypothesis_state_bisector.cli:main"
-quantum-hypothesis-state-bisector-mcp = "quantum_hypothesis_state_bisector.mcp_server:main"
+hypobisect = "hypobisect.cli:main"
+hypobisect-mcp = "hypobisect.mcp_server:main"
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/quantum-hypothesis-state-bisector"
+Repository = "https://github.com/skupriienko/hypobisect"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/quantum-hypothesis-state-bisector/issues"
+Issues = "https://github.com/skupriienko/hypobisect/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
