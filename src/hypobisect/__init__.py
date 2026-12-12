@@ -31,4 +31,4 @@ __all__ = [
     "scan_contour_complexity",
 ]
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
