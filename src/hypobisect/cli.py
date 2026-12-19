@@ -47,9 +47,7 @@ def main(argv: list[str] | None = None) -> int:
         raw = json.loads(Path(args.hypotheses_json).read_text(encoding="utf-8"))
         if not isinstance(raw, list):
             raise ValueError("hypotheses_json must contain a JSON array")
-        rep = evaluate_hypothesis_superposition(
-            raw, collapse_threshold=args.collapse_threshold
-        )
+        rep = evaluate_hypothesis_superposition(raw, collapse_threshold=args.collapse_threshold)
         print(json.dumps(rep.to_dict(), indent=2))
         return 0
 
